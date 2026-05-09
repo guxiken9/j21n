@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ReportConfig {
-    private List<ReportFormat> formats = new ArrayList<>(List.of(ReportFormat.JSON, ReportFormat.MARKDOWN));
+    private List<ReportFormat> formats = new ArrayList<>(List.of(ReportFormat.JSON, ReportFormat.MARKDOWN, ReportFormat.CSV));
     private String outputDirectory = "build/j21-report";
 
     public List<ReportFormat> getFormats() {

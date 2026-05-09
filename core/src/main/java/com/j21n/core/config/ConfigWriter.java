@@ -17,6 +17,7 @@ public final class ConfigWriter {
                   formats:
                     - JSON
                     - MARKDOWN
+                    - CSV
                                 
                 check:
                   failOnSeverity: HIGH

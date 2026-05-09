@@ -21,5 +21,6 @@ class InitConfigCommandTest {
 
         assertEquals(0, exitCode);
         assertTrue(Files.exists(output));
+        assertTrue(Files.readString(output).contains("- CSV"));
     }
 }

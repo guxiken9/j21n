@@ -1,5 +1,7 @@
 package com.j21n.cli.service;
 
+import com.j21n.analyzers.external.JdeprscanAnalyzer;
+import com.j21n.analyzers.external.JdepsAnalyzer;
 import com.j21n.analyzers.liberty.LibertyConfigAnalyzer;
 import com.j21n.analyzers.maven.MavenAnalyzer;
 import com.j21n.analyzers.source.SourcePatternAnalyzer;
@@ -20,7 +22,9 @@ public class AnalysisService {
     private final List<Analyzer> analyzers = List.of(
             new MavenAnalyzer(),
             new SourcePatternAnalyzer(),
-            new LibertyConfigAnalyzer()
+            new LibertyConfigAnalyzer(),
+            new JdepsAnalyzer(),
+            new JdeprscanAnalyzer()
     );
 
     public AnalysisResult analyze(Path projectRoot, ToolConfig config) {

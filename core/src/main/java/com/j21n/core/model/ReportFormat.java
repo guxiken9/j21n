@@ -2,7 +2,8 @@ package com.j21n.core.model;
 
 public enum ReportFormat {
     JSON("json"),
-    MARKDOWN("md");
+    MARKDOWN("md"),
+    CSV("csv");
 
     private final String extension;
 

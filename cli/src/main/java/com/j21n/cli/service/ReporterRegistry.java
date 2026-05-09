@@ -2,6 +2,7 @@ package com.j21n.cli.service;
 
 import com.j21n.core.api.Reporter;
 import com.j21n.core.model.ReportFormat;
+import com.j21n.reporters.csv.CsvReporter;
 import com.j21n.reporters.json.JsonReporter;
 import com.j21n.reporters.markdown.MarkdownReporter;
 
@@ -15,6 +16,7 @@ public class ReporterRegistry {
     public ReporterRegistry() {
         reporters.put(ReportFormat.JSON, new JsonReporter());
         reporters.put(ReportFormat.MARKDOWN, new MarkdownReporter());
+        reporters.put(ReportFormat.CSV, new CsvReporter());
     }
 
     public Reporter get(ReportFormat format) {
