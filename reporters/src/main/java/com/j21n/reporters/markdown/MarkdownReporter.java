@@ -9,6 +9,8 @@ import com.j21n.core.model.Severity;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Comparator;
+import java.util.Map;
 
 public class MarkdownReporter implements Reporter {
 
@@ -33,6 +35,12 @@ public class MarkdownReporter implements Reporter {
                     .append(result.summary().severityCounts().getOrDefault(severity, 0))
                     .append('\n');
         }
+        if (!result.summary().analyzerCounts().isEmpty()) {
+            builder.append("\n## Analyzer Counts\n\n");
+            result.summary().analyzerCounts().entrySet().stream()
+                    .sorted(Map.Entry.comparingByKey())
+                    .forEach(entry -> builder.append("- ").append(entry.getKey()).append(": ").append(entry.getValue()).append('\n'));
+        }
 
         builder.append("\n## Findings\n\n");
         if (result.findings().isEmpty()) {
@@ -40,7 +48,9 @@ public class MarkdownReporter implements Reporter {
             return builder.toString();
         }
 
-        for (Finding finding : result.findings()) {
+        for (Finding finding : result.findings().stream()
+                .sorted(Comparator.comparing(Finding::severity).thenComparing(Finding::analyzerName).thenComparing(Finding::file))
+                .toList()) {
             builder.append("### ").append(finding.type()).append(" / ").append(finding.severity()).append('\n');
             builder.append("- Analyzer: ").append(finding.analyzerName()).append('\n');
             builder.append("- File: ").append(finding.file()).append('\n');

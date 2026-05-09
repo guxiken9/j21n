@@ -9,8 +9,10 @@ import com.j21n.core.model.Severity;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
+import org.xml.sax.SAXException;
 
 import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -56,7 +58,7 @@ public class MavenAnalyzer implements Analyzer {
     }
 
     private void analyzePom(AnalyzerContext context, Path pom, List<Finding> findings) throws Exception {
-        Document document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(pom.toFile());
+        Document document = newDocumentBuilderFactory().newDocumentBuilder().parse(pom.toFile());
         document.getDocumentElement().normalize();
 
         String projectName = context.config().getProjectName();
@@ -190,5 +192,16 @@ public class MavenAnalyzer implements Analyzer {
         } catch (NumberFormatException exception) {
             return 0;
         }
+    }
+
+    private DocumentBuilderFactory newDocumentBuilderFactory() throws ParserConfigurationException, SAXException {
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+        factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+        factory.setXIncludeAware(false);
+        factory.setExpandEntityReferences(false);
+        factory.setNamespaceAware(false);
+        return factory;
     }
 }
