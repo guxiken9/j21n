@@ -1,0 +1,7 @@
+com/j21n/cli/command/AnalyzeCommand.class
+com/j21n/cli/service/AnalysisService.class
+com/j21n/cli/command/CheckCommand.class
+com/j21n/cli/RootCommand.class
+com/j21n/cli/J21MigrationApplication.class
+com/j21n/cli/command/InitConfigCommand.class
+com/j21n/cli/service/ReporterRegistry.class

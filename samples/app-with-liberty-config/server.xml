@@ -1,0 +1,7 @@
+<server>
+    <featureManager>
+        <feature>servlet-2.5</feature>
+        <feature>javaee-7.0</feature>
+    </featureManager>
+    <classloader delegation="parentLast" />
+</server>

@@ -1,0 +1,7 @@
+/Users/guxiken9/dev/github.com/j21n/cli/src/main/java/com/j21n/cli/J21MigrationApplication.java
+/Users/guxiken9/dev/github.com/j21n/cli/src/main/java/com/j21n/cli/RootCommand.java
+/Users/guxiken9/dev/github.com/j21n/cli/src/main/java/com/j21n/cli/command/AnalyzeCommand.java
+/Users/guxiken9/dev/github.com/j21n/cli/src/main/java/com/j21n/cli/command/CheckCommand.java
+/Users/guxiken9/dev/github.com/j21n/cli/src/main/java/com/j21n/cli/command/InitConfigCommand.java
+/Users/guxiken9/dev/github.com/j21n/cli/src/main/java/com/j21n/cli/service/AnalysisService.java
+/Users/guxiken9/dev/github.com/j21n/cli/src/main/java/com/j21n/cli/service/ReporterRegistry.java
