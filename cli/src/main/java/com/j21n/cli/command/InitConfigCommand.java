@@ -1,5 +1,6 @@
 package com.j21n.cli.command;
 
+import com.j21n.cli.ExitCodes;
 import com.j21n.core.config.ConfigWriter;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
@@ -20,12 +21,12 @@ public class InitConfigCommand implements Callable<Integer> {
     @Override
     public Integer call() throws Exception {
         if (Files.exists(output) && !force) {
-            return 3;
+            return ExitCodes.CONFIG_ERROR;
         }
         if (output.getParent() != null) {
             Files.createDirectories(output.getParent());
         }
         Files.writeString(output, ConfigWriter.defaultConfigYaml());
-        return 0;
+        return ExitCodes.SUCCESS;
     }
 }

@@ -113,6 +113,18 @@ Avoid assumptions that only work for modern greenfield projects.
 
 ---
 
+# Development Workflow
+
+When implementing this project, follow this cycle by default:
+
+1. implement
+2. run tests
+3. if tests pass, create a git commit immediately
+
+Do not wait for an extra user confirmation before committing after a successful test run unless the user explicitly asks to review first or to avoid commits.
+
+---
+
 # Logging
 
 Use SLF4J.

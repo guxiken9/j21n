@@ -7,6 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ConfigLoaderTest {
 
@@ -24,5 +25,18 @@ class ConfigLoaderTest {
         assertEquals("test-project", config.getProjectName());
         assertEquals("build/j21-report", config.getReport().getOutputDirectory());
         assertEquals("MEDIUM", config.getCheck().getFailOnSeverity().name());
+    }
+
+    @Test
+    void rejectsInvalidConfig() throws IOException {
+        Path tempFile = Files.createTempFile("j21-invalid", ".yml");
+        Files.writeString(tempFile, """
+                java:
+                  targetVersion: 8
+                report:
+                  formats: []
+                """);
+
+        assertThrows(ConfigException.class, () -> new ConfigLoader().load(tempFile));
     }
 }
