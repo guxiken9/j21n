@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Run unit and integration tests
+        run: mvn -B test
+
+      - name: Prepare CLI runtime dependencies
+        run: mvn -B -pl cli -am dependency:copy-dependencies -DincludeScope=runtime -DoutputDirectory=cli/target/deps
+
+      - name: Generate sample config
+        run: |
+          java -cp "cli/target/classes:core/target/classes:analyzers/target/classes:reporters/target/classes:cli/target/deps/*" com.j21n.cli.J21MigrationApplication init-config --output /tmp/j21-migration.yml --force
+
+      - name: Analyze sample project
+        run: |
+          java -cp "cli/target/classes:core/target/classes:analyzers/target/classes:reporters/target/classes:cli/target/deps/*" com.j21n.cli.J21MigrationApplication analyze \
+            --project samples/app-with-old-pom \
+            --config /tmp/j21-migration.yml \
+            --output-dir build/ci-report \
+            --format JSON,MARKDOWN,CSV
+
+      - name: Verify generated reports
+        run: |
+          test -f samples/app-with-old-pom/build/ci-report/j21-report.json
+          test -f samples/app-with-old-pom/build/ci-report/j21-report.md
+          test -f samples/app-with-old-pom/build/ci-report/j21-report.csv

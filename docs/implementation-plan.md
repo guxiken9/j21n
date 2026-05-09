@@ -261,3 +261,14 @@ cli/src/main/java/.../command
 - `check` が閾値判定で CI 向け終了コードを返せる
 - `init-config` で設定雛形を出力できる
 - サンプルと統合テストが揃っている
+
+## 10. Definition of Done for Phase2
+
+以下を満たした時点で Phase2 完了とする。
+
+- `JdepsAnalyzer` が build artifact に対して `jdeps --jdk-internals` を実行できる
+- `JdeprscanAnalyzer` が build artifact に対して `jdeprscan` を実行できる
+- 外部コマンド失敗を `ANALYSIS_ERROR` として扱える
+- `CsvReporter` を CLI から出力できる
+- `mvn test` で Phase2 の unit / integration test が通る
+- CI workflow で `mvn test` と sample analyze が実行できる
